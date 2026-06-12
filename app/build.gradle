@@ -1,0 +1,65 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.example.caloriehelper'
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.example.caloriehelper"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // Room (database) - our local SQLite wrapper
+    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation libs.activity.ktx
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // Lifecycle components (for ViewModel and LiveData)
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.7.0'
+
+    // RecyclerView (for showing lists of foods/meals)
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    testImplementation 'junit:junit:4.13.2'
+
+    // Retrofit - the HTTP client
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+
+    // Gson converter - parses JSON ↔ Java objects
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+
+    // OkHttp logging interceptor - prints HTTP traffic to logcat
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // EncryptedSharedPreferences - secure storage for the JWT token
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+}
